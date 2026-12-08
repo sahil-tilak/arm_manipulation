@@ -1,0 +1,5 @@
+.venv/
+third_party/mujoco_menagerie/
+__pycache__/
+*.pyc
+.pytest_cache/
