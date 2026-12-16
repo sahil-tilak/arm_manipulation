@@ -17,7 +17,7 @@ Later: ROS 2 packages (a Gazebo arm from the MOGI-ROS course) are added here, an
 ## Design rules
 - Kinematics must be generic: it takes a `Chain` (each joint's fixed offset from its parent + rotation axis),
   never hard-coded SO-101 numbers. The same code must later run on the MOGI 4-joint arm, built from its URDF.
-- `arm_kinematics/arm_kinematics/chain.py`, `fk.py` and `jacobian.py` import numpy and the standard library only.
+- `arm_kinematics/arm_kinematics/chain.py`, `fk.py`, `jacobian.py` and `ik.py` import numpy and the standard library only.
   Only `mujoco_chain.py` imports mujoco. Reason: a ROS node under system Python (numpy 1.26) must import them.
   Keep code working on both numpy 1.26 and 2.x.
 - Conventions (units, `T_a_b`, joint frames) are written in `chain.py`. Follow them.

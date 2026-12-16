@@ -28,9 +28,10 @@ pytest                         # runs all tests
 
 ## What `pytest` should show right now
 
-- `test_chain_from_mujoco.py`, `test_fk_planar.py` and `test_fk_so101.py` (20 tests): pass.
-- `test_jacobian_planar.py` (2 tests) and `test_jacobian_so101.py` (10 tests): **fail on purpose** with
-  `NotImplementedError`, until `position_jacobian` in `arm_kinematics/arm_kinematics/jacobian.py` is written.
+- `test_chain_from_mujoco.py`, `test_fk_*.py` and `test_jacobian_*.py` (32 tests): pass.
+- `test_ik_planar.py` (2 tests) and `test_ik_so101.py` (13 tests): **fail on purpose** with
+  `NotImplementedError`, until `solve_ik` in `arm_kinematics/arm_kinematics/ik.py` is written.
+  Their pass rules are in `NOTES.md`.
 
 ## Layout
 
@@ -38,7 +39,8 @@ pytest                         # runs all tests
 |---|---|
 | `arm_kinematics/arm_kinematics/chain.py` | `Joint` and `Chain`: the arm description (offsets + axes), plus frame conventions |
 | `arm_kinematics/arm_kinematics/fk.py` | `forward_kinematics` (written by hand) |
-| `arm_kinematics/arm_kinematics/jacobian.py` | `position_jacobian` (to be written by hand) |
+| `arm_kinematics/arm_kinematics/jacobian.py` | `position_jacobian` (written by hand) |
+| `arm_kinematics/arm_kinematics/ik.py` | `solve_ik`, damped least squares with restarts (to be written by hand) |
 | `arm_kinematics/arm_kinematics/mujoco_chain.py` | Builds a `Chain` from a MuJoCo model |
 | `arm_kinematics/test/` | Tests |
 | `scripts/` | Setup, model download, viewer |
