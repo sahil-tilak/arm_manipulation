@@ -105,4 +105,167 @@
     </visual>
   </link>
 
+  <!-- STEP 5 - Elbow joint -->
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0.0 0.0 0.2" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.3562" upper="2.3562" effort="150" velocity="3.14"/>
+    <dynamics damping="0.0" friction="0.0"/>
+  </joint>
+
+  <link name="forearm_link">
+    <inertial>
+      <mass value="0.2"/>
+      <origin xyz="0.0 0.0 0.125"/>
+      <inertia ixx="0.0011" ixy="0.0" ixz="0.0"
+               iyy="0.0011" iyz="0.0"
+               izz="0.00006"
+      />
+    </inertial>
+    <collision>
+      <geometry>
+        <cylinder radius="0.025" length="0.25"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.125" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <visual>
+      <geometry>
+        <cylinder radius="0.025" length="0.25"/>
+      </geometry>
+      <material name="orange"/>
+      <origin xyz="0.0 0.0 0.125" rpy="0.0 0.0 0.0"/>
+    </visual>
+  </link>
+
+  <!-- STEP 6 - Wrist joint -->
+  <joint name="wrist_joint" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="wrist_link"/>
+    <origin xyz="0.0 0.0 0.25" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.3562" upper="2.3562" effort="54" velocity="3.14"/>
+    <dynamics damping="0.0" friction="0.0"/>
+  </joint>
+
+  <link name="wrist_link">
+    <inertial>
+      <mass value="0.1"/>
+      <origin xyz="0.0 0.0 0.05"/>
+      <inertia ixx="0.00009" ixy="0.0" ixz="0.0"
+               iyy="0.00009" iyz="0.0"
+               izz="0.00002"
+      />
+    </inertial>
+    <collision>
+      <geometry>
+        <cylinder radius="0.02" length="0.1"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.05" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <visual>
+      <geometry>
+        <cylinder radius="0.02" length="0.1"/>
+      </geometry>
+      <material name="orange"/>
+      <origin xyz="0.0 0.0 0.05" rpy="0.0 0.0 0.0"/>
+    </visual>
+  </link>
+
+  <!-- STEP 7 - Gripper -->
+  <joint name="gripper_base_joint" type="fixed">
+    <parent link="wrist_link"/>
+    <child link="gripper_base"/>
+    <origin xyz="0.0 0.0 0.105" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+  <link name="gripper_base">
+    <inertial>
+      <mass value="0.1"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.00008" ixy="0.0" ixz="0.0"
+               iyy="0.00002" iyz="0.0"
+               izz="0.0001"
+      />
+    </inertial>
+    <collision>
+      <geometry>
+        <box size="0.05 0.1 0.01"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <visual>
+      <geometry>
+        <box size="0.05 0.1 0.01"/>
+      </geometry>
+      <material name="grey"/>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </visual>
+  </link>
+
+  <joint name="left_finger_joint" type="prismatic">
+    <parent link="gripper_base"/>
+    <child link="left_finger"/>
+    <origin xyz="0.0 0.01 0.045" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="0.04" effort="100" velocity="4"/>
+  </joint>
+
+  <link name="left_finger">
+    <inertial>
+      <mass value="0.1"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000054" ixy="0.0" ixz="0.0"
+               iyy="0.000067" iyz="0.0"
+               izz="0.000014"
+      />
+    </inertial>
+    <collision>
+      <geometry>
+        <box size="0.04 0.01 0.08"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <visual>
+      <geometry>
+        <box size="0.04 0.01 0.08"/>
+      </geometry>
+      <material name="blue"/>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </visual>
+  </link>
+
+  <joint name="right_finger_joint" type="prismatic">
+    <parent link="gripper_base"/>
+    <child link="right_finger"/>
+    <origin xyz="0.0 -0.01 0.045" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.0" upper="0.04" effort="100" velocity="4"/>
+  </joint>
+
+  <link name="right_finger">
+    <inertial>
+      <mass value="0.1"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000054" ixy="0.0" ixz="0.0"
+               iyy="0.000067" iyz="0.0"
+               izz="0.000014"
+      />
+    </inertial>
+    <collision>
+      <geometry>
+        <box size="0.04 0.01 0.08"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <visual>
+      <geometry>
+        <box size="0.04 0.01 0.08"/>
+      </geometry>
+      <material name="blue"/>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </visual>
+  </link>
+
 </robot>
