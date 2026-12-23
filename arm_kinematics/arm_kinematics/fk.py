@@ -47,8 +47,6 @@ def forward_kinematics(chain: Chain, q) -> np.ndarray:
 
 def rotation_about_axis(axis, angle):
     """4x4 transform: turn by `angle` (radians) about unit `axis`. No move."""
-    # 1. Build the 3x3 rotation R (formula below).
-    # 2. Start from a 4x4 identity and put R in its top-left 3x3 block.
     x, y, z = axis[0], axis[1], axis[2]
     K = np.array([[0,-z,y], 
                   [z,0,-x], 

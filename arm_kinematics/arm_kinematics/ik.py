@@ -123,68 +123,6 @@ def solve_ik(
         raise ValueError("restarts need finite joint limits to draw random start poses from")
 
     # EMPTY BLOCK: solve_ik    Checked by: test/test_ik_planar.py, test/test_ik_so101.py
-    #
-    # Idea: close to q the tip moves almost linearly:  tip(q + dq) ≈ tip(q) + J dq.
-    # We want tip(q + dq) = target, so J dq = e, where e = target - tip(q).
-    # J is (3, n): it is not square and may be singular, so use the damped version:
-    #     dq = J^T (J J^T + λ² I)^-1 e        (I is 3x3, λ = damping)
-    # λ keeps dq finite near singular poses and when the target is out of reach.
-    # Repeat until |e| < tol. That is ONE ATTEMPT.
-    #
-    # Why restarts: a joint that hits its limit stays clamped there, and the attempt gets
-    # stuck at a pose that is not the answer (a local minimum). Another start pose usually
-    # escapes. So: run an attempt; if it fails, run another from a random pose.
-    #
-    # Steps:
-    #   1. Make lower and upper limit arrays from chain.joints.
-    #   2. Make ONE random generator from seed, before any loop. Set up what you keep
-    #      across attempts: the best result so far (q, err) and the total iteration count.
-    #   3. For attempt = 0, 1, ..., restarts:
-    #        a. Start pose: attempt 0 -> q0; later attempts -> a uniform random pose between
-    #           the limits. Either way make a NEW float array, clamped to the limits.
-    #        b. Run one attempt (steps i-vii below). It gives q, err, steps taken, success.
-    #        c. Add the steps taken to the total.
-    #        d. If the attempt succeeded: return success with its q and err, the total
-    #           iterations, and attempts = attempt + 1.
-    #        e. Else, if its err is lower than the best so far: keep its q and err as best.
-    #   4. All attempts failed: return failure with the BEST q and its err, the total
-    #      iterations, and attempts = restarts + 1.
-    #
-    # One attempt (suggestion: put it in a helper function so the restart loop stays short):
-    #   i.   For it = 0, 1, ..., max_iters:
-    #   ii.    tip = translation part of forward_kinematics(chain, q); e = target - tip;
-    #          err = |e|.
-    #   iii.   If err < tol: the attempt succeeded, after `it` steps.
-    #   iv.    If it == max_iters: leave the loop (no steps left). It failed, after
-    #          max_iters steps.
-    #   v.     J = position_jacobian(chain, q).
-    #   vi.    dq from the formula above: solve the 3x3 system, don't invert it. If
-    #          |dq| > max_step, scale dq down to length max_step, keeping its direction.
-    #   vii.   q = (q + dq) clamped to the limits.
-    #
-    # WATCH OUT:
-    #   - np.asarray(q0) does NOT copy when q0 is already a float array. Changing q would
-    #     then change the caller's q0.
-    #   - Make the random generator ONCE, before the attempt loop. A new generator with the
-    #     same seed inside the loop gives the same "random" start every time.
-    #   - Check the error BEFORE the first step, so a start already at the target gives
-    #     iterations = 0 and attempts = 1.
-    #   - Stop at the FIRST success. Do not run the remaining attempts.
-    #   - Sign: e = target - tip. With tip - target, every step moves away from the target.
-    #   - Clamp after every step, not only at the end. Otherwise the steps head for angles
-    #     the arm can't reach, and the result is clamped to somewhere else.
-    #   - Planar chain: J's z row is all zeros, so J J^T is singular. Without λ the solve
-    #     fails. That is why λ is there, not a bug in your Jacobian.
-    #   - Total iterations is the SUM over attempts, not the last attempt's count.
-    #   - Best-of: keep q and err TOGETHER from the same attempt. Returning the best q with
-    #     the last attempt's err breaks "the returned err is the error of the returned q".
-    #   - The returned err must be the error of the q you return (after clamping).
-    #
-    # Sizes: e (3,), J (3, n), J J^T (3, 3), dq (n,). Planar n = 2; SO-101 n = 5.
-    #
-    # Library calls you may need (list only): np.array (copy=True), np.clip, np.linalg.norm,
-    # np.linalg.solve, np.eye, np.random.default_rng, rng.uniform, forward_kinematics,
-    # position_jacobian, IKResult.
     lower = np.array([j.lower for j in chain.joints])
     upper = np.array([j.upper for j in chain.joints])
 
@@ -201,7 +139,7 @@ def solve_ik(
         total_iters += steps
         
         if success:
-            return IKResult(q = q, success= bool(success), error = float(err), iterations = total_iters, attempts = attempt +1)
+            return IKResult(q = q, success= bool(success), error = float(err), attempts = attempt +1, iterations = total_iters)
 
         elif err < best_err:
             best_q = q
