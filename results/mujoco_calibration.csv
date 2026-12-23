@@ -1,0 +1,4 @@
+trial,goal_x_m,goal_y_m,goal_z_m,reached,final_error_mm,settle_time_s,ik_misses,ramp_ticks,ticks,final_speed_rad_s,joints_at_limit
+1,0.0725,0.1018,0.4278,no,0.070,,0,381,531,0.00000,
+2,0.0856,0.3726,0.1475,no,0.772,,0,493,643,0.00000,
+3,0.0633,0.2663,0.3351,no,0.401,,0,433,583,0.00000,
