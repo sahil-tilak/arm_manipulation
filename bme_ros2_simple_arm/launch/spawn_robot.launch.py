@@ -143,10 +143,6 @@ def generate_launch_description():
             ('/tf_static', 'tf_static')
         ]
     )
-    joint_state_publisher_gui_node = Node(
-        package='joint_state_publisher_gui',
-        executable='joint_state_publisher_gui',
-    )
 
     launchDescriptionObject = LaunchDescription()
 
@@ -164,6 +160,5 @@ def generate_launch_description():
     launchDescriptionObject.add_action(spawn_urdf_node)
     launchDescriptionObject.add_action(gz_bridge_node)
     launchDescriptionObject.add_action(robot_state_publisher_node)
-    launchDescriptionObject.add_action(joint_state_publisher_gui_node)
 
     return launchDescriptionObject

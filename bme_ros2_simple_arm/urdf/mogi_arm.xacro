@@ -3,6 +3,7 @@
 <robot name="mogi_arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <xacro:include filename="$(find bme_ros2_simple_arm)/urdf/materials.xacro"/>
+  <xacro:include filename="$(find bme_ros2_simple_arm)/urdf/mogi_arm.gazebo"/>
 
   <!-- STEP 1 - Global reference link -->
   <link name="world"/>
